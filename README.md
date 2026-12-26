@@ -1,116 +1,122 @@
 # Italy Water Losses & Global AI Water Use
 
-**An exploratory analysis of Italian drinking water distribution losses in 2022 and estimated global AI operational water consumption in 2025 - examining regional differences, national losses, and direct and indirect water consumption.**
+An exploratory analysis of Italian drinking water distribution losses in 2022 and estimated global AI operational water consumption in 2025, keeping the two indicators separate.
 
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white) [![Kaggle Dataset](https://img.shields.io/badge/Kaggle-Dataset-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/lucalullo/italy-water-losses-global-ai-water-use)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white) [![Kaggle](https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/code/lucalullo/italy-water-losses-global-ai-water-use-eda)
 
-[Kaggle dataset](https://www.kaggle.com/datasets/lucalullo/italy-water-losses-global-ai-water-use)
+[Kaggle notebook](https://www.kaggle.com/code/lucalullo/italy-water-losses-global-ai-water-use-eda) · [GitHub repository](https://github.com/lucalullo/italy-water-losses-global-ai-water-use-analysis) · [Original notebook](italy-water-losses-global-ai-water-use-eda.ipynb)
 
-## At a glance
+[![Italy reported 42.4% drinking water distribution losses in 2022. Global AI operational water consumption in 2025 is separately modeled at 312.5-764.6 billion liters; the measures are distinct.](project-infographic.png)](project-infographic.png)
 
-| | |
-|---|---|
-| **Period** | 2022 (Italy), 2025 (global AI estimates) |
-| **Geographic scope** | Italy, national and regional levels; global AI |
-| **Focus** | Drinking water distribution losses; direct and indirect AI operational water consumption |
-| **Sources** | ISTAT (2024), Alex de Vries-Gao, *Patterns* (2026), as described in the notebook |
-| **Data** | One CSV file with 24 observations and 14 columns |
-| **Methods** | Exploratory data analysis, regional comparisons, visualization of estimate ranges |
-| **Stack** | Python, pandas, Matplotlib, Jupyter |
+[View full-size infographic](project-infographic.png)
 
-## Key findings
+## Overview
 
-The original notebook highlights four findings:
-
-1. **National water losses:** Italy recorded 3,388.2 billion liters of drinking water distribution losses in 2022, equivalent to 42.4% of water entering the networks.
-2. **Regional differences:** Basilicata recorded the highest loss rate (65.5%), while Emilia-Romagna recorded the lowest (29.7%).
-3. **Global AI water consumption:** estimated operational water consumption in 2025 ranged from 312.5 to 764.6 billion liters.
-4. **AI water consumption components:** indirect electricity-related consumption (280.3-685.7 billion liters) exceeds direct cooling consumption (32.2-78.9 billion liters) at both estimate endpoints.
-
-These are descriptive findings from the notebook. The indicators represent distinct processes and should not be used to determine which activity wastes more water.
+The notebook uses a single curated table with 24 observations and 14 columns. It combines Italian regional and national water distribution records and estimated direct cooling and indirect electricity-related AI water consumption. They describe different processes, years and geographic coverage.
 
 ## Methodology
 
+- Separate 21 Italian observations (20 regions and national aggregate) from three global AI component/total estimates.
+- Rank Italian regions by their 2022 water distribution loss rates.
+- Read national water input, delivered volume, losses and the reported loss percentage.
+- Visualize lower and upper global AI operational consumption estimates for direct cooling, indirect electricity and total.
+
 ```text
- ISTAT + de Vries-Gao data
-              |
-              v
-        One CSV table
-              |
-              v
-     pandas inspection
-              |
-              v
- Regional water loss rates
-              |
-              v
- National distribution losses
-              |
-              v
- AI water consumption ranges
-              |
-              v
- Interpretation and limitations
+ISTAT + de Vries-Gao data
+    → Separate 2022 Italy and 2025 global AI
+    → Regional losses / component ranges
+    → Interpret independently
 ```
 
-### What the notebook visualizes
+## Observed results
 
-- **Water distribution losses by Italian region (2022):** loss percentages across 20 regions.
-- **Estimated global AI water consumption (2025):** lower and upper estimates for direct cooling, indirect electricity-related consumption, and total operational consumption.
+**Italy - drinking water distribution (2022)**
 
-## Data
+| Indicator | Reported value |
+| --- | ---: |
+| Water entering networks | 8,000.4 billion liters |
+| Water delivered | 4,612.2 billion liters |
+| Distribution losses | 3,388.2 billion liters |
+| Reported loss rate | 42.4% |
+| Highest regional loss rate | Basilicata, 65.5% |
+| Lowest regional loss rate | Emilia-Romagna, 29.7% |
 
-The analysis uses **[Italy Water Losses & Global AI Water Use](https://www.kaggle.com/datasets/lucalullo/italy-water-losses-global-ai-water-use)**, referenced in the original Kaggle notebook. The notebook describes its sources as ISTAT and Alex de Vries-Gao (*Patterns*, 2026).
+**Global AI - modeled operational water consumption (2025)**
 
-| File | Contents |
-|---|---|
-| `water_data.csv` | Regional and national Italian water distribution loss indicators (21 observations) and global AI operational water consumption estimates (3 observations) |
+| Component | Lower estimate (billion liters) | Upper estimate (billion liters) |
+| --- | ---: | ---: |
+| Direct cooling | 32.2 | 78.9 |
+| Indirect electricity | 280.3 | 685.7 |
+| Total | 312.5 | 764.6 |
 
-The dataset file is not redistributed in this repository. Refer to Kaggle for the dataset and its terms of use.
+Indirect electricity-related consumption exceeds direct cooling at both estimate endpoints. The range is modeled, not a measured total or a statistical confidence interval derived here. The reported volumes and rate use rounded dataset values.
+
+Evidence: saved cells 4, 6-7 and 9; the regional ranking is shown in cell 5. The two tables should not be used as a comparative ranking of waste.
+
+## Getting started
+
+### Requirements
+
+Python 3, pandas, Matplotlib, Jupyter Notebook and IPython. The existing requirements file records the main dependencies without pinning versions.
+
+For local study, install the main dependencies in a suitable Python environment:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Data and execution
+
+Attach the [Italy Water Losses & Global AI Water Use dataset](https://www.kaggle.com/datasets/lucalullo/italy-water-losses-global-ai-water-use). The notebook attributes the indicators to ISTAT (2024) and Alex de Vries-Gao (*Patterns*, 2026).
+
+The notebook reads `/kaggle/input/datasets/lucalullo/italy-water-losses-global-ai-water-use/water_data.csv`. The CSV covers both sets of indicators and is not included in the repository.
+
+For the hosted environment, open the Kaggle notebook linked above. For local study, start Jupyter in the project directory:
+
+```bash
+jupyter notebook
+```
+
+Open [italy-water-losses-global-ai-water-use-eda.ipynb](italy-water-losses-global-ai-water-use-eda.ipynb). If paths, dependencies or runtime settings need adjustment, use a separate working copy. Keep the archived export unchanged.
 
 ## Repository structure
 
 ```text
 italy-water-losses-global-ai-water-use-analysis/
 ├── README.md
+├── project-infographic.png
 ├── italy-water-losses-global-ai-water-use-eda.ipynb
 ├── requirements.txt
 └── .gitignore
 ```
 
-The notebook is the **original Kaggle analysis**, kept unchanged. The repository adds documentation and dependency information without rewriting the analysis.
+## Documentation
 
-## Getting started
-
-The original notebook was written for Kaggle and loads the dataset from:
-
-```text
-/kaggle/input/datasets/lucalullo/italy-water-losses-global-ai-water-use/
-```
-
-To run it locally:
-
-1. Download `water_data.csv` from the linked Kaggle dataset.
-2. Install dependencies: `python -m pip install -r requirements.txt`.
-3. Open `italy-water-losses-global-ai-water-use-eda.ipynb` in Jupyter.
-4. Adjust the `pd.read_csv(...)` path to your local dataset location.
-
-This path change is only necessary for local execution; the archived notebook itself is unchanged.
+- [Project infographic](project-infographic.png) - visual overview, results and interpretation.
+- [Original notebook](italy-water-losses-global-ai-water-use-eda.ipynb) - archived implementation and saved outputs. Cell references in this README and infographic use one-based notebook positions, including Markdown cells. The Kaggle link may show a newer revision unless a specific version is linked.
 
 ## Limitations
 
-- The work is **descriptive exploratory analysis**, not a predictive or causal study.
-- The indicators refer to different reporting years and geographic scales: Italy in 2022 and global AI in 2025.
-- Italian distribution losses include physical and apparent losses, while AI figures represent modeled operational water consumption rather than measured waste.
-- The AI figures are estimates, not direct measurements or statistical confidence intervals established by the notebook.
-- The results should be interpreted separately and do **not** establish which activity wastes more water.
+- Distribution losses include physical and apparent losses; AI estimates describe modeled operational consumption, not waste.
+- The two measures cover different geographic scopes and reporting years.
+- The AI range is a model-based estimate reported in the source, not a confidence interval computed by this notebook.
+- This descriptive analysis does not determine which activity wastes more water, quantify causal effects or forecast demand.
 
-## Related work
+## Project status
 
-This analysis complements my work on exploratory data analysis, tabular machine learning, from-scratch algorithms, and reproducible Python projects.
+Archived notebook experiment. The repository preserves the original Kaggle export, including its code, metadata and saved outputs. The documentation describes the archived run; it does not report a new experiment.
 
-**[GitHub profile](https://github.com/lucalullo) · [Kaggle profile](https://www.kaggle.com/lucalullo)**
+## Related projects
+
+- [Global Emissions and Temperature](https://github.com/lucalullo/global-emissions-and-temperature-1950-2024)
+- [Italian Justice System Workload](https://github.com/lucalullo/italian-justice-system-analysis)
+
+## License
+
+No repository-level license is specified. Third-party data and dependencies are subject to their respective terms.
 
 ## Author
 
 Created by [Luca Lullo](https://github.com/lucalullo).
+
+[Portfolio](https://www.lucalullo.dev/) · [Kaggle](https://www.kaggle.com/lucalullo) · [GitHub](https://github.com/lucalullo)
